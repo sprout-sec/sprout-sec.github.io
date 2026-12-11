@@ -17,8 +17,8 @@ We also have 2 notable arguments to further customize this output and introduce 
 
 * Target Binary: `C:\Windows\System32\tasklist.exe`
 * SHA256: `62800679C55682F2F5F38B3DF9080D12480BEA78B5B8476EACE9DF014F353B14`
-* Operating System: Windows 11 Home (10.0.26300) running inside a QEMU virtual machine
-* Tooling: Binary Ninja Personal (6.1.11314-dev) for static analysis without PDB symbols
+* Operating System: `Windows 11 Home (10.0.26300) running inside a QEMU virtual machine`
+* Tooling: `Binary Ninja Personal (6.1.11314-dev) for static analysis without PDB symbols`
 
 # Initial Hypothesis: Toolhelp32
 When dissecting this program I expect to see it use functions from the [tlhelp32 header](https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/). Specifically the symbols I am expecting to see in Binary Ninja are [CreateToolhelp32Snapshot](https://learn.microsoft.com/en-us/windows/win32/api/TlHelp32/nf-tlhelp32-createtoolhelp32snapshot) and [Process32First](https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/nf-tlhelp32-process32first)/[Process32Next](https://learn.microsoft.com/en-us/windows/win32/api/TlHelp32/nf-tlhelp32-process32next). These would make the most sense to show up since this is the way they commonly show as an [example](https://learn.microsoft.com/en-us/windows/win32/toolhelp/taking-a-snapshot-and-viewing-processes) on how to get a snapshot of running processes and their information on the MSDN website. As well as the way I have gotten process information for my programs countless times.
